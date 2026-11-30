@@ -105,90 +105,14 @@ library(tidyr)
 # 1. Brand colors
 # -----------------------------------------------------------------------------
 
+# Shared portfolio visual configuration (edit only the shared theme file).
+source("srw-charts-theme.R")
 brand_colors <- c(
-  field = "#041F2C",
-  blue = "#08415C",
-  plum = "#511730",
-  brick = "#8E443D",
-  salmon = "#F7A399",
-  sand = "#E0D68A",
-  plate = "#F4F0E6",
-  plum_ink = "#3A0F21"
+  field = srw_palette[4], blue = srw_palette[1], plum = srw_palette[3],
+  brick = srw_palette[2], salmon = srw_palette[2], sand = srw_palette[1],
+  plate = srw_colors[["field"]], plum_ink = srw_palette[5]
 )
-
-
-# -----------------------------------------------------------------------------
-# 2. Plot theme
-# -----------------------------------------------------------------------------
-
-portfolio_theme <- theme_minimal(
-  base_size = 15
-) +
-  theme(
-    text = element_text(
-      family = "Montserrat",
-      color = brand_colors["field"]
-    ),
-
-    plot.title = element_text(
-      family = "Archivo Black",
-      color = brand_colors["plum"],
-      size = 18
-    ),
-
-    plot.subtitle = element_text(
-      family = "Montserrat",
-      color = brand_colors["field"],
-      size = 13
-    ),
-
-    plot.caption = element_text(
-      family = "Source Code Pro",
-      color = brand_colors["brick"],
-      size = 10
-    ),
-
-    axis.title = element_text(
-      family = "Montserrat",
-      color = brand_colors["field"],
-      size = 13
-    ),
-
-    axis.text = element_text(
-      family = "Montserrat",
-      color = brand_colors["field"],
-      size = 11
-    ),
-
-    legend.text = element_text(
-      family = "Montserrat",
-      color = brand_colors["field"],
-      size = 10
-    ),
-
-    legend.background = element_rect(
-      fill = brand_colors["plate"],
-      color = NA
-    ),
-
-    panel.grid.major = element_line(
-      color = brand_colors["salmon"],
-      linewidth = 0.25
-    ),
-
-    panel.grid.minor = element_blank(),
-
-    plot.background = element_rect(
-      fill = brand_colors["plate"],
-      color = NA
-    ),
-
-    panel.background = element_rect(
-      fill = brand_colors["plate"],
-      color = NA
-    )
-  )
-
+portfolio_theme <- theme_srw(base_size = 15)
 
 # -----------------------------------------------------------------------------
 # 3. Plot-saving helper
@@ -227,7 +151,8 @@ save_plot <- function(
     plot = plot,
     width = width,
     height = height,
-    dpi = 200
+    dpi = 200,
+    bg = srw_colors[["field"]]
   )
 }
 
